@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Mural interativo de mensagens de fim de ano escolar.">
+
+    <title>Mural de Recados | Fim de Ano</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header id="header" class="header">
+
+        <div id="header-content" class="header-content">
+
+           <div id="logo" class="logo">
+
+    <img
+        id="efg"
+        src="efg.png"
+        alt="Logo da escola"
+    >
+
+    <span id="logo-text">Mural de Recados</span>
+
+</div>
+
+            <nav id="main-navigation" class="main-navigation">
+                <a href="#home">Início</a>
+                <a href="#mural">Mural</a>
+                <a href="#mensagem">Deixe seu recado</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- SEÇÃO PRINCIPAL / HERO -->
+        <section id="home" class="hero">
+
+            <div id="hero-content" class="hero-content">
+
+                <span id="hero-label" class="hero-label">
+                    Um ano de histórias e conquistas
+                </span>
+
+                <h1 id="hero-title">
+                    Cada momento merece ser lembrado.
+                </h1>
+
+                <p id="hero-description">
+                    Um espaço para compartilhar gratidão, carinho,
+                    lembranças e desejos para um novo ciclo.
+                </p>
+
+                <a id="hero-button" class="btn-primary" href="#mensagem">
+                    Deixe sua mensagem
+                </a>
+
+            </div>
+
+            <div id="hero-decoration" class="hero-decoration">
+                <!-- Elementos decorativos serão inseridos pelo CSS -->
+            </div>
+
+        </section>
+
+
+        <!-- SEÇÃO DE APRESENTAÇÃO -->
+        <section id="about" class="about-section">
+
+            <div id="about-content" class="about-content">
+
+                <span class="section-label">Nossa comunidade</span>
+
+                <h2 id="about-title">
+                    Uma escola é feita de pessoas e histórias.
+                </h2>
+
+                <p id="about-description">
+                    Ao longo deste ano, compartilhamos aprendizados,
+                    desafios, descobertas e momentos especiais.
+                    Este mural é um convite para registrar aquilo
+                    que merece continuar na memória.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MURAL DE RECADOS -->
+        <section id="mural" class="mural-section">
+
+            <div id="mural-header" class="section-header">
+
+                <span class="section-label">Nossa retrospectiva</span>
+
+                <h2 id="mural-title">Mural de mensagens</h2>
+
+                <p id="mural-description">
+                    Palavras que aproximam e lembranças que ficam.
+                </p>
+
+            </div>
+
+
+            <!-- FILTROS -->
+            <div id="filter-container" class="filter-container">
+
+                <button class="filter-btn active"
+                    data-filter="todos">
+                    Todas
+                </button>
+
+                <button class="filter-btn"
+                    data-filter="agradecimento">
+                    Agradecimentos
+                </button>
+
+                <button class="filter-btn"
+                    data-filter="natal">
+                    Boas festas
+                </button>
+
+                <button class="filter-btn"
+                    data-filter="despedida">
+                    Despedidas
+                </button>
+
+                <button class="filter-btn"
+                    data-filter="inspiracao">
+                    Inspirações
+                </button>
+
+            </div>
+
+
+            <!-- CONTADOR DE MENSAGENS -->
+            <div id="message-counter" class="message-counter">
+                <span id="counter-number">0</span>
+                <span>mensagens compartilhadas</span>
+            </div>
+
+
+            <!-- CARDS DE MENSAGENS -->
+            <div id="message-board" class="message-board">
+
+                <!-- Os cartões serão inseridos pelo JavaScript -->
+
+            </div>
+
+
+            <!-- MENSAGEM QUANDO NÃO HOUVER RESULTADOS -->
+            <div id="empty-message" class="empty-message hidden">
+
+                <p>Nenhuma mensagem encontrada nesta categoria.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO DE NOVA MENSAGEM -->
+        <section id="mensagem" class="message-section">
+
+            <div id="message-form-container" class="message-form-container">
+
+                <div id="form-header" class="form-header">
+
+                    <span class="section-label">Faça parte deste momento</span>
+
+                    <h2 id="form-title">
+                        Deixe seu recado!
+                    </h2>
+
+                    <p id="form-description">
+                        Compartilhe uma lembrança, agradeça alguém
+                        ou deixe seus desejos para o próximo ano.
+                    </p>
+
+                </div>
+
+
+                <form id="message-form">
+
+                    <!-- NOME -->
+                    <div class="form-group">
+
+                        <label for="author-name">
+                            Seu nome
+                        </label>
+
+                        <input
+                            type="text"
+                            id="author-name"
+                            name="author"
+                            placeholder="Como podemos identificar você?"
+                            required
+                            maxlength="40"
+                        >
+
+                    </div>
+
+
+                    <!-- VÍNCULO COM A ESCOLA -->
+                    <div class="form-group">
+
+                        <label for="author-role">
+                            Você faz parte da escola como:
+                        </label>
+
+                        <select id="author-role" name="role" required>
+
+                            <option value="">Selecione uma opção</option>
+                            <option value="Aluno(a)">Aluno(a)</option>
+                            <option value="Professor(a)">Professor(a)</option>
+                            <option value="Colaborador(a)">Colaborador(a)</option>
+                            <option value="Gestor(a)">Gestor(a)</option>
+                            <option value="Família">Família</option>
+                            <option value="Outro">Outro</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CATEGORIA -->
+                    <div class="form-group">
+
+                        <label for="message-category">
+                            Categoria da mensagem
+                        </label>
+
+                        <select id="message-category"
+                            name="category"
+                            required>
+
+                            <option value="">Escolha uma categoria</option>
+                            <option value="agradecimento">Agradecimento</option>
+                            <option value="natal">Boas festas</option>
+                            <option value="despedida">Despedida</option>
+                            <option value="inspiracao">Inspiração</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- MENSAGEM -->
+                    <div class="form-group">
+
+                        <label for="message-text">
+                            Sua mensagem
+                        </label>
+
+                        <textarea
+                            id="message-text"
+                            name="message"
+                            placeholder="Escreva aqui sua mensagem..."
+                            required
+                            maxlength="300"
+                            rows="5"
+                        ></textarea>
+
+                        <div id="character-counter">
+                            <span id="current-characters">0</span>/300 caracteres
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTÃO DE ENVIO -->
+                    <button
+                        type="submit"
+                        id="submit-message"
+                        class="btn-primary">
+
+                        Publicar mensagem
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- MENSAGEM FINAL -->
+        <section id="closing-section" class="closing-section">
+
+            <div id="closing-content">
+
+                <span id="closing-icon">✦</span>
+
+                <h2 id="closing-title">
+                    Que venham novos capítulos!
+                </h2>
+
+                <p id="closing-description">
+                    Que o próximo ano seja repleto de possibilidades,
+                    descobertas e novas conquistas.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer id="footer" class="footer">
+
+        <div id="footer-content">
+
+            <p id="footer-school-name">
+                Escola do futuro
+            </p>
+
+            <p id="footer-copy">
+                © 2026 | Mural de Recados de Fim de Ano
+            </p>
+
+            <p id="footer-message">
+                Construindo memórias, compartilhando histórias.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
